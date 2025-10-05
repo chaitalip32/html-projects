@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Guide: Current Weather</title>
+    <link rel="stylesheet" href="weather.css">
+    <link rel="stylesheet" href="travel.css">
+</head>
+<body>
+    <div class="container1">
+        <nav>
+            <div class="logo">
+                <h1>TourIndia</h1>
+            </div>
+            <ul>
+                <li><a href="travel.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="packages.html">Package's</a></li>
+                <li><a href="#place">Best Places</a></li>
+                <li><a href="search.html">Destination</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="weather.html">Weather</a></li>
+                <li><a href="#Maps">Maps</a></li>
+
+            </ul>
+
+            <div class="icons">
+                <i id="bar" class="fa-solid fa-bars"></i>   <!--three lines-->
+                <i id="user" class="fa-solid fa-user"></i>  <!--User Icon-->
+            </div>
+        </nav>
+    </div>
+    <h2>Tour Guide: Current Weather</h2>
+    <div id="search-container">
+        <input type="text" id="location-input" placeholder="Enter location">
+        <button onclick="searchWeather()">Search</button>
+    </div>
+    <div id="weather-container"></div>
+
+    <script src="weather.js"></script>
+</body>
+</html>

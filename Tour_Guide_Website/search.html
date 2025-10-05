@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Places Search</title>
+    <!-- <link rel="stylesheet" href="search.css"> -->
+    <link rel="stylesheet" href="travel.css">
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Tourist Places Search</h1>
+
+        <div class="search-container">
+            <label for="locationInput">Enter Location:</label>
+            <input type="text" id="locationInput">
+            <button onclick="searchTouristPlaces()">Search</button>
+        </div>
+
+        <div id="results" class="results-container"></div>
+    </div>
+
+    <script>
+        const unsplashAccessKey = 'ELu4F3njV8efbdKN2IQfc4f0s2n21Zb0-E1lK0Ut_q8';
+
+        function searchTouristPlaces() {
+            const location = document.getElementById('locationInput').value;
+
+            if (location) {
+                const apiUrl = `https://api.unsplash.com/search/photos?query=${location}&client_id=${unsplashAccessKey}`;
+
+                fetch(apiUrl)
+                    .then(response => response.json())
+                    .then(data => displayResults(data.results))
+                    .catch(error => console.error('Error fetching data:', error));
+            } else {
+                alert('Please enter a location');
+            }
+        }
+
+        function displayResults(results) {
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '';
+
+            if (results.length > 0) {
+                results.forEach(place => {
+                    const placeCard = document.createElement('div');
+                    placeCard.classList.add('place-card');
+
+                    
+                    const placeName = document.createElement('h6');
+                    placeName.innerText = place.alt_description || 'Unnamed Place';
+
+
+                    const placeImage = document.createElement('img');
+                    placeImage.src = place.urls.regular;
+                    placeImage.alt = place.alt_description || 'Place Image';
+
+                    placeCard.appendChild(placeName);
+                    placeCard.appendChild(placeImage);
+                    resultsContainer.appendChild(placeCard);
+                });
+            } else {
+                resultsContainer.innerText = 'No results found';
+            }
+        }
+    </script>
+
+</body>
+</html>
